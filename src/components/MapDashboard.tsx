@@ -233,11 +233,20 @@ export function MapDashboard({
               ) : (
                 <ul className="divide-y divide-slate-100">
                   {filtered.map((b) => (
-                    <li key={b.id}>
+                    <li key={b.id} className="flex items-center gap-2 pl-3 hover:bg-slate-50">
+                      <a
+                        href={googleMapsDirectionsUrl(b.latitude, b.longitude)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${b.name} için yol tarifi`}
+                        className="shrink-0 rounded-md bg-[#4285F4] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+                      >
+                        Git
+                      </a>
                       <button
                         type="button"
                         onClick={() => selectFromList(b.id)}
-                        className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-slate-50"
+                        className="flex min-w-0 flex-1 items-start gap-3 py-3 pr-4 text-left"
                       >
                         <span
                           className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
